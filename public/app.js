@@ -77,6 +77,31 @@ function stepper(product, context, value) {
     </div>`;
 }
 
+function productPhoto(product, { decorative = false, eager = false } = {}) {
+  if (!product.image) {
+    return decorative ? '<span class="photo-placeholder" aria-hidden="true"></span>' : '<span class="photo-pending">Foto pendiente</span>';
+  }
+  const source = escapeHtml(mediaUrl(product.image));
+  const isPackshot = product.image.startsWith("img/");
+  return `<img class="product-photo${isPackshot ? " packshot" : ""}" src="${source}"
+    alt="${decorative ? "" : escapeHtml(product.alt || product.name)}" width="640" height="640"
+    loading="${eager ? "eager" : "lazy"}" decoding="async">`;
+}
+
+document.addEventListener("error", event => {
+  const image = event.target;
+  if (!(image instanceof HTMLImageElement) || !image.matches(".product-photo")) return;
+  const fallback = document.createElement("span");
+  if (image.alt) {
+    fallback.className = "photo-pending";
+    fallback.textContent = "Foto no disponible";
+  } else {
+    fallback.className = "photo-placeholder";
+    fallback.setAttribute("aria-hidden", "true");
+  }
+  image.replaceWith(fallback);
+}, true);
+
 function renderProducts() {
   const terms = normalize(search.value).split(/\s+/).filter(Boolean);
   const visibleProducts = products.filter((product) => {
@@ -87,10 +112,12 @@ function renderProducts() {
 
   grid.innerHTML = visibleProducts.map((product) => `
     <article class="product-card" aria-labelledby="title-${product.id}">
-      <div class="product-visual product-visual-${product.id}">
-        ${product.image ? `<img class="product-image" src="${escapeHtml(mediaUrl(product.image))}" alt="${escapeHtml(product.alt)}" width="640" height="640" loading="lazy">` : '<span class="photo-pending">Foto pendiente</span>'}
-        <span class="category-tag">${escapeHtml(product.type)}</span>
-        ${product.offerPrice ? '<span class="offer-tag">Oferta</span>' : ""}
+      <div class="product-visual">
+        <div class="product-tags">
+          <span class="category-tag">${escapeHtml(product.type)}</span>
+          ${product.offerPrice ? '<span class="offer-tag">Oferta</span>' : ""}
+        </div>
+        <div class="product-media">${productPhoto(product)}</div>
       </div>
       <div class="product-body">
         <div class="product-title"><h3 id="title-${product.id}">${escapeHtml(product.name)}</h3><p class="price-line">${product.offerPrice ? `<del class="old-price">${money(product.price)}</del>` : ""}<span class="price">${money(salePrice(product))}</span></p></div>
@@ -141,16 +168,19 @@ function editDraft(input) {
 function showDetails(product) {
   document.querySelector("#details-title").textContent = product.name;
   document.querySelector("#details-content").innerHTML = `
-    <div class="${product.flyer ? "details-layout" : ""}">
+    <div class="details-layout">
       <div>
         <p>${escapeHtml(product.description)}</p>
         <dl class="specs">${Object.entries(product.specs).map(([name, value]) => `<div><dt>${escapeHtml(name)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>
         ${product.source ? `<a class="primary-source" href="${escapeHtml(product.source)}" rel="noopener noreferrer" target="_blank">Consultar la ficha oficial de KZ</a>` : ""}
       </div>
-      ${product.flyer ? `<figure class="flyer">
-        <div class="${product.trimFlyer ? "flyer-crop" : ""}"><img src="${escapeHtml(product.flyer)}" alt="Flyer de AUDIO HUB para ${escapeHtml(product.name)}"></div>
-        <figcaption>Flyer de AUDIO HUB</figcaption>
-      </figure>` : ""}
+      <div class="details-media">
+        <div class="details-photo">${productPhoto(product, { eager: true })}</div>
+        ${product.flyer ? `<details class="flyer">
+          <summary>Ver flyer original</summary>
+          <img src="${escapeHtml(product.flyer)}" alt="Flyer de AUDIO HUB para ${escapeHtml(product.name)}" loading="lazy" decoding="async">
+        </details>` : ""}
+      </div>
     </div>`;
   detailsDialog.showModal();
 }
@@ -174,7 +204,7 @@ function renderComparison() {
   document.querySelector("#compare-overview").hidden = !compared.some(product => product.id === "ae01");
   document.querySelector("#compare-content").innerHTML = `
     <table class="compare-table">
-      <thead><tr><th scope="col">Característica</th>${compared.map(product => `<th scope="col">${product.image ? `<img src="${escapeHtml(mediaUrl(product.image))}" alt="">` : ""}${escapeHtml(product.name)}</th>`).join("")}</tr></thead>
+      <thead><tr><th scope="col">Detalle</th>${compared.map(product => `<th scope="col"><div class="compare-photo">${productPhoto(product, { decorative: true, eager: true })}</div>${escapeHtml(product.name)}</th>`).join("")}</tr></thead>
       <tbody>${rows.map(([name, getValue]) => `<tr><th scope="row">${escapeHtml(name)}</th>${compared.map(product => `<td>${escapeHtml(getValue(product))}</td>`).join("")}</tr>`).join("")}</tbody>
     </table>`;
 }
@@ -226,9 +256,9 @@ function renderOrder() {
   orderCount.textContent = priceFormat.format(lines.reduce((total, {quantity}) => total + quantity, 0));
   orderItems.innerHTML = lines.map(({product, quantity, subtotal}) => `
     <li class="order-item">
-      ${product.image ? `<img src="${escapeHtml(mediaUrl(product.image))}" alt="" width="62" height="62">` : "<span></span>"}
-      <div><h3>${escapeHtml(product.name)}</h3><p>${money(salePrice(product))} por unidad</p>${stepper(product, "order", quantity)}</div>
-      <div><strong class="line-total">${money(subtotal)}</strong><button type="button" class="remove" data-action="remove" data-id="${product.id}" aria-label="Quitar ${escapeHtml(product.name)} del pedido">Quitar</button></div>
+      <div class="order-photo">${productPhoto(product, { decorative: true, eager: true })}</div>
+      <div class="order-product"><h3>${escapeHtml(product.name)}</h3><p>${money(salePrice(product))} por unidad</p>${stepper(product, "order", quantity)}</div>
+      <div class="order-line-totals"><strong class="line-total">${money(subtotal)}</strong><button type="button" class="remove" data-action="remove" data-id="${product.id}" aria-label="Quitar ${escapeHtml(product.name)} del pedido">Quitar</button></div>
     </li>`).join("");
   orderEmpty.hidden = lines.length > 0;
   orderFooter.hidden = lines.length === 0;
