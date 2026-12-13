@@ -1,0 +1,192 @@
+[
+  {
+    "id": "edx",
+    "name": "KZ EDX Pro X",
+    "category": "iem",
+    "type": "Monitor intraaural (IEM)",
+    "price": 850,
+    "description": "Audífonos con cable desmontable y un driver dinámico por lado.",
+    "image": "img/edx.webp",
+    "alt": "Par de KZ EDX Pro X negros con cable",
+    "flyer": "img/flyer-edx.webp",
+    "trimFlyer": true,
+    "source": "https://kz-audio.com/kz-edx-pro-x.html",
+    "highlights": [
+      "Driver dinámico",
+      "3,5 mm",
+      "Cable desmontable"
+    ],
+    "specs": {
+      "Conexión": "Cable con conector de 3,5 mm",
+      "Conector de los IEM": "2 pines de 0,75 mm",
+      "Driver": "1 dinámico por lado",
+      "Respuesta en frecuencia": "20 Hz a 40 kHz",
+      "Impedancia": "23 ± 3 Ω",
+      "Sensibilidad": "108 ± 3 dB",
+      "Longitud del cable": "120 ± 5 cm"
+    }
+  },
+  {
+    "id": "ae01",
+    "name": "KZ AE01",
+    "category": "adapter",
+    "type": "Adaptador Bluetooth",
+    "price": 1950,
+    "description": "Ganchos Bluetooth con estuche de carga para IEM compatibles. Audífonos no incluidos.",
+    "image": "img/ae01.webp",
+    "alt": "Par de ganchos negros KZ AE01 con su estuche de carga abierto",
+    "flyer": "img/flyer-ae01.webp",
+    "source": "https://kz-audio.com/kz-ae01.html",
+    "highlights": [
+      "Bluetooth 5.4",
+      "Códec AAC",
+      "≈20 h con estuche"
+    ],
+    "specs": {
+      "Conexión": "Bluetooth 5.4",
+      "Conector de los IEM": "2 pines de 0,75 mm",
+      "Códec": "AAC",
+      "Alcance Bluetooth": "Hasta 15 m según KZ",
+      "Autonomía": "≈6 h por carga · ≈20 h con el estuche",
+      "Batería": "50 mAh por gancho · 400 mAh en el estuche",
+      "Micrófonos": "Doble micrófono con ENC para llamadas"
+    }
+  },
+  {
+    "id": "castor",
+    "name": "KZ Castor",
+    "category": "iem",
+    "type": "Monitor intraaural (IEM)",
+    "price": 1350,
+    "description": "Dos drivers dinámicos y cuatro interruptores de ajuste. Versión negra con graves reforzados.",
+    "image": "img/castor.webp",
+    "alt": "Audífonos KZ Castor negros, versión de graves reforzados",
+    "flyer": "img/flyer-castor.webp",
+    "trimFlyer": true,
+    "source": "https://kz-audio.com/kz-castor.html",
+    "highlights": [
+      "Doble driver dinámico",
+      "Graves reforzados",
+      "4 interruptores"
+    ],
+    "specs": {
+      "Conexión": "Cable con conector de 3,5 mm",
+      "Conector de los IEM": "2 pines de 0,75 mm",
+      "Driver": "2 dinámicos por lado (10 mm y 8 mm)",
+      "Respuesta en frecuencia": "20 Hz a 40 kHz",
+      "Impedancia": "16–20 Ω",
+      "Sensibilidad": "103 ± 3 dB",
+      "Longitud del cable": "120 ± 5 cm",
+      "Ajuste de sonido": "4 interruptores de sintonía"
+    }
+  },
+  {
+    "id": "gale",
+    "name": "KZ Gale",
+    "category": "iem",
+    "type": "Monitor intraaural (IEM)",
+    "price": 1650,
+    "description": "Monitor con cable desmontable y driver dinámico, diseñado para gaming.",
+    "image": "img/gale.webp",
+    "alt": "Audífonos KZ Gale con cable desmontable",
+    "flyer": "img/flyer-gale.webp",
+    "trimFlyer": true,
+    "source": "https://kz-audio.com/kz-gale.html",
+    "highlights": [
+      "Gaming",
+      "Driver dinámico",
+      "3,5 mm"
+    ],
+    "specs": {
+      "Conexión": "Cable con conector de 3,5 mm",
+      "Conector de los IEM": "2 pines de 0,75 mm",
+      "Driver": "1 dinámico por lado",
+      "Respuesta en frecuencia": "10 Hz a 20 kHz",
+      "Impedancia": "24 Ω",
+      "Sensibilidad": "107 dB/mW a 1 kHz",
+      "Longitud del cable": "120 ± 5 cm"
+    }
+  },
+  {
+    "id": "zsn-pro-x",
+    "name": "KZ ZSN Pro X",
+    "category": "iem",
+    "type": "Monitor intraaural (IEM)",
+    "price": 1650,
+    "description": "Monitor híbrido con driver dinámico y una armadura balanceada por lado.",
+    "image": "img/zsn-pro-x.webp",
+    "alt": "Audífonos KZ ZSN Pro X negros con cable",
+    "flyer": "img/flyer-zsn-pro-x.webp",
+    "trimFlyer": true,
+    "source": "https://kz-audio.com/kz-zsn-pro-x.html",
+    "highlights": [
+      "Híbrido 1 DD + 1 BA",
+      "25 Ω",
+      "Cable desmontable"
+    ],
+    "specs": {
+      "Conexión": "Cable con conector de 3,5 mm",
+      "Conector de los IEM": "2 pines de 0,75 mm",
+      "Driver": "1 dinámico de 10 mm + 1 armadura balanceada por lado",
+      "Respuesta en frecuencia": "7 Hz a 40 kHz",
+      "Impedancia": "25 Ω",
+      "Sensibilidad": "112 dB",
+      "Longitud del cable": "125 ± 5 cm"
+    }
+  },
+  {
+    "id": "castor-pro",
+    "name": "KZ Castor Pro",
+    "category": "iem",
+    "type": "Monitor intraaural (IEM)",
+    "price": 1750,
+    "description": "Dos drivers dinámicos de 10 mm y cuatro interruptores. Versión negra con graves reforzados.",
+    "image": "img/castor-pro.webp",
+    "alt": "Audífonos KZ Castor Pro negros, versión de graves reforzados",
+    "flyer": "img/flyer-castor-pro.webp",
+    "trimFlyer": true,
+    "source": "https://kz-audio.com/kz-castor-pro.html",
+    "highlights": [
+      "Doble driver de 10 mm",
+      "Graves reforzados",
+      "4 interruptores"
+    ],
+    "specs": {
+      "Conexión": "Cable con conector de 3,5 mm",
+      "Conector de los IEM": "2 pines de 0,75 mm",
+      "Driver": "2 dinámicos de 10 mm por lado",
+      "Respuesta en frecuencia": "20 Hz a 40 kHz",
+      "Impedancia": "16–22 Ω",
+      "Sensibilidad": "100–103 dB",
+      "Longitud del cable": "120 ± 5 cm",
+      "Ajuste de sonido": "4 interruptores de sintonía"
+    }
+  },
+  {
+    "id": "zs10-pro-x",
+    "name": "KZ ZS10 Pro X",
+    "category": "iem",
+    "type": "Monitor intraaural (IEM)",
+    "price": 2650,
+    "description": "Monitor híbrido con un driver dinámico y cuatro armaduras balanceadas por lado.",
+    "image": "img/zs10-pro-x.webp",
+    "alt": "Audífonos KZ ZS10 Pro X con cable desmontable",
+    "flyer": "img/flyer-zs10-pro-x.webp",
+    "trimFlyer": true,
+    "source": "https://kz-audio.com/kz-zs10-pro-x.html",
+    "highlights": [
+      "Híbrido 1 DD + 4 BA",
+      "29 Ω",
+      "Cable desmontable"
+    ],
+    "specs": {
+      "Conexión": "Cable con conector de 3,5 mm",
+      "Conector de los IEM": "2 pines de 0,75 mm",
+      "Driver": "1 dinámico de 10 mm + 4 armaduras balanceadas por lado",
+      "Respuesta en frecuencia": "20 Hz a 40 kHz",
+      "Impedancia": "29 Ω",
+      "Sensibilidad": "112 ± 3 dB",
+      "Longitud del cable": "120 ± 5 cm"
+    }
+  }
+]

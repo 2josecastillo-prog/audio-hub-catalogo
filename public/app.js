@@ -1,176 +1,17 @@
 const whatsappNumber = "";
 
-const products = [
-  {
-    id: "edx",
-    name: "KZ EDX Pro X",
-    category: "iem",
-    type: "Monitor intraaural (IEM)",
-    price: 850,
-    description: "Audífonos con cable desmontable y un driver dinámico por lado.",
-    image: "img/edx.webp",
-    alt: "Par de KZ EDX Pro X negros con cable",
-    flyer: "img/flyer-edx.webp",
-    trimFlyer: true,
-    source: "https://kz-audio.com/kz-edx-pro-x.html",
-    highlights: ["Driver dinámico", "3,5 mm", "Cable desmontable"],
-    specs: {
-      "Conexión": "Cable con conector de 3,5 mm",
-      "Conector de los IEM": "2 pines de 0,75 mm",
-      "Driver": "1 dinámico por lado",
-      "Respuesta en frecuencia": "20 Hz a 40 kHz",
-      "Impedancia": "23 ± 3 Ω",
-      "Sensibilidad": "108 ± 3 dB",
-      "Longitud del cable": "120 ± 5 cm",
-    },
-  },
-  {
-    id: "ae01",
-    name: "KZ AE01",
-    category: "adapter",
-    type: "Adaptador Bluetooth",
-    price: 1950,
-    description: "Ganchos Bluetooth con estuche de carga para IEM compatibles. Audífonos no incluidos.",
-    image: "img/ae01.webp",
-    alt: "Par de ganchos negros KZ AE01 con su estuche de carga abierto",
-    flyer: "img/flyer-ae01.webp",
-    source: "https://kz-audio.com/kz-ae01.html",
-    highlights: ["Bluetooth 5.4", "Códec AAC", "≈20 h con estuche"],
-    specs: {
-      "Conexión": "Bluetooth 5.4",
-      "Conector de los IEM": "2 pines de 0,75 mm",
-      "Códec": "AAC",
-      "Alcance Bluetooth": "Hasta 15 m según KZ",
-      "Autonomía": "≈6 h por carga · ≈20 h con el estuche",
-      "Batería": "50 mAh por gancho · 400 mAh en el estuche",
-      "Micrófonos": "Doble micrófono con ENC para llamadas",
-    },
-  },
-  {
-    id: "castor",
-    name: "KZ Castor",
-    category: "iem",
-    type: "Monitor intraaural (IEM)",
-    price: 1350,
-    description: "Dos drivers dinámicos y cuatro interruptores de ajuste. Versión negra con graves reforzados.",
-    image: "img/castor.webp",
-    alt: "Audífonos KZ Castor negros, versión de graves reforzados",
-    flyer: "img/flyer-castor.webp",
-    trimFlyer: true,
-    source: "https://kz-audio.com/kz-castor.html",
-    highlights: ["Doble driver dinámico", "Graves reforzados", "4 interruptores"],
-    specs: {
-      "Conexión": "Cable con conector de 3,5 mm",
-      "Conector de los IEM": "2 pines de 0,75 mm",
-      "Driver": "2 dinámicos por lado (10 mm y 8 mm)",
-      "Respuesta en frecuencia": "20 Hz a 40 kHz",
-      "Impedancia": "16–20 Ω",
-      "Sensibilidad": "103 ± 3 dB",
-      "Longitud del cable": "120 ± 5 cm",
-      "Ajuste de sonido": "4 interruptores de sintonía",
-    },
-  },
-  {
-    id: "gale",
-    name: "KZ Gale",
-    category: "iem",
-    type: "Monitor intraaural (IEM)",
-    price: 1650,
-    description: "Monitor con cable desmontable y driver dinámico, diseñado para gaming.",
-    image: "img/gale.webp",
-    alt: "Audífonos KZ Gale con cable desmontable",
-    flyer: "img/flyer-gale.webp",
-    trimFlyer: true,
-    source: "https://kz-audio.com/kz-gale.html",
-    highlights: ["Gaming", "Driver dinámico", "3,5 mm"],
-    specs: {
-      "Conexión": "Cable con conector de 3,5 mm",
-      "Conector de los IEM": "2 pines de 0,75 mm",
-      "Driver": "1 dinámico por lado",
-      "Respuesta en frecuencia": "10 Hz a 20 kHz",
-      "Impedancia": "24 Ω",
-      "Sensibilidad": "107 dB/mW a 1 kHz",
-      "Longitud del cable": "120 ± 5 cm",
-    },
-  },
-  {
-    id: "zsn-pro-x",
-    name: "KZ ZSN Pro X",
-    category: "iem",
-    type: "Monitor intraaural (IEM)",
-    price: 1650,
-    description: "Monitor híbrido con driver dinámico y una armadura balanceada por lado.",
-    image: "img/zsn-pro-x.webp",
-    alt: "Audífonos KZ ZSN Pro X negros con cable",
-    flyer: "img/flyer-zsn-pro-x.webp",
-    trimFlyer: true,
-    source: "https://kz-audio.com/kz-zsn-pro-x.html",
-    highlights: ["Híbrido 1 DD + 1 BA", "25 Ω", "Cable desmontable"],
-    specs: {
-      "Conexión": "Cable con conector de 3,5 mm",
-      "Conector de los IEM": "2 pines de 0,75 mm",
-      "Driver": "1 dinámico de 10 mm + 1 armadura balanceada por lado",
-      "Respuesta en frecuencia": "7 Hz a 40 kHz",
-      "Impedancia": "25 Ω",
-      "Sensibilidad": "112 dB",
-      "Longitud del cable": "125 ± 5 cm",
-    },
-  },
-  {
-    id: "castor-pro",
-    name: "KZ Castor Pro",
-    category: "iem",
-    type: "Monitor intraaural (IEM)",
-    price: 1750,
-    description: "Dos drivers dinámicos de 10 mm y cuatro interruptores. Versión negra con graves reforzados.",
-    image: "img/castor-pro.webp",
-    alt: "Audífonos KZ Castor Pro negros, versión de graves reforzados",
-    flyer: "img/flyer-castor-pro.webp",
-    trimFlyer: true,
-    source: "https://kz-audio.com/kz-castor-pro.html",
-    highlights: ["Doble driver de 10 mm", "Graves reforzados", "4 interruptores"],
-    specs: {
-      "Conexión": "Cable con conector de 3,5 mm",
-      "Conector de los IEM": "2 pines de 0,75 mm",
-      "Driver": "2 dinámicos de 10 mm por lado",
-      "Respuesta en frecuencia": "20 Hz a 40 kHz",
-      "Impedancia": "16–22 Ω",
-      "Sensibilidad": "100–103 dB",
-      "Longitud del cable": "120 ± 5 cm",
-      "Ajuste de sonido": "4 interruptores de sintonía",
-    },
-  },
-  {
-    id: "zs10-pro-x",
-    name: "KZ ZS10 Pro X",
-    category: "iem",
-    type: "Monitor intraaural (IEM)",
-    price: 2650,
-    description: "Monitor híbrido con un driver dinámico y cuatro armaduras balanceadas por lado.",
-    image: "img/zs10-pro-x.webp",
-    alt: "Audífonos KZ ZS10 Pro X con cable desmontable",
-    flyer: "img/flyer-zs10-pro-x.webp",
-    trimFlyer: true,
-    source: "https://kz-audio.com/kz-zs10-pro-x.html",
-    highlights: ["Híbrido 1 DD + 4 BA", "29 Ω", "Cable desmontable"],
-    specs: {
-      "Conexión": "Cable con conector de 3,5 mm",
-      "Conector de los IEM": "2 pines de 0,75 mm",
-      "Driver": "1 dinámico de 10 mm + 4 armaduras balanceadas por lado",
-      "Respuesta en frecuencia": "20 Hz a 40 kHz",
-      "Impedancia": "29 Ω",
-      "Sensibilidad": "112 ± 3 dB",
-      "Longitud del cable": "120 ± 5 cm",
-    },
-  },
-];
+let products = [];
+let quantityLimit = 1;
+const catalogOrigin = document.documentElement.dataset.catalogOrigin ?? "";
+const mediaUrl = (path) => path.startsWith("/api/photo/") ? catalogOrigin + path : path;
+const salePrice = (product) => product.offerPrice ?? product.price;
+const htmlEntities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, char => htmlEntities[char]);
 
-const priceSum = products.reduce((sum, product) => sum + product.price, 0);
-const quantityLimit = Math.min(999_999_999_999, Math.floor(Number.MAX_SAFE_INTEGER / priceSum));
 const storageKey = "audio-hub-order-v1";
 const priceFormat = new Intl.NumberFormat("es-ES", { useGrouping: "always" });
 const money = (amount) => "RD$" + priceFormat.format(amount);
-const byId = Object.fromEntries(products.map((product) => [product.id, product]));
+const byId = Object.create(null);
 
 const grid = document.querySelector("#product-grid");
 const productCount = document.querySelector("#product-count");
@@ -195,7 +36,7 @@ const toast = document.querySelector("#toast");
 let category = "all";
 let toastTimeout;
 const order = {};
-const drafts = Object.fromEntries(products.map(({id}) => [id, 1]));
+const drafts = Object.create(null);
 
 function loadOrder() {
   try {
@@ -226,13 +67,13 @@ function normalize(value) {
 function stepper(product, context, value) {
   const isDraft = context === "draft";
   const number = isDraft
-    ? `<input type="text" data-quantity-input="${product.id}" aria-label="Cantidad de ${product.name}" inputmode="numeric" maxlength="12" value="${value}">`
-    : `<output aria-label="Cantidad de ${product.name}">${value}</output>`;
+    ? `<input type="text" data-quantity-input="${product.id}" aria-label="Cantidad de ${escapeHtml(product.name)}" inputmode="numeric" maxlength="12" value="${escapeHtml(value)}">`
+    : `<output aria-label="Cantidad de ${escapeHtml(product.name)}">${escapeHtml(value)}</output>`;
   return `
-    <div class="qty" role="group" aria-label="Cantidad de ${product.name}">
-      <button type="button" data-action="${context}-minus" data-id="${product.id}" aria-label="Reducir cantidad de ${product.name}" ${value <= 1 ? "disabled" : ""}>−</button>
+    <div class="qty" role="group" aria-label="Cantidad de ${escapeHtml(product.name)}">
+      <button type="button" data-action="${context}-minus" data-id="${product.id}" aria-label="Reducir cantidad de ${escapeHtml(product.name)}" ${value <= 1 ? "disabled" : ""}>−</button>
       ${number}
-      <button type="button" data-action="${context}-plus" data-id="${product.id}" aria-label="Aumentar cantidad de ${product.name}" ${value >= quantityLimit ? "disabled" : ""}>+</button>
+      <button type="button" data-action="${context}-plus" data-id="${product.id}" aria-label="Aumentar cantidad de ${escapeHtml(product.name)}" ${value >= quantityLimit ? "disabled" : ""}>+</button>
     </div>`;
 }
 
@@ -240,23 +81,25 @@ function renderProducts() {
   const terms = normalize(search.value).split(/\s+/).filter(Boolean);
   const visibleProducts = products.filter((product) => {
     const searchable = normalize([product.name, product.type, product.description, ...product.highlights].join(" "));
-    return (category === "all" || product.category === category) && terms.every(term => searchable.includes(term));
+    const matchesCategory = category === "all" || product.category === category || (category === "offers" && product.offerPrice);
+    return matchesCategory && terms.every(term => searchable.includes(term));
   });
 
   grid.innerHTML = visibleProducts.map((product) => `
     <article class="product-card" aria-labelledby="title-${product.id}">
       <div class="product-visual product-visual-${product.id}">
-        <img class="product-image" src="${product.image}" alt="${product.alt}" width="640" height="640" loading="lazy">
-        <span class="category-tag">${product.type}</span>
+        ${product.image ? `<img class="product-image" src="${escapeHtml(mediaUrl(product.image))}" alt="${escapeHtml(product.alt)}" width="640" height="640" loading="lazy">` : '<span class="photo-pending">Foto pendiente</span>'}
+        <span class="category-tag">${escapeHtml(product.type)}</span>
+        ${product.offerPrice ? '<span class="offer-tag">Oferta</span>' : ""}
       </div>
       <div class="product-body">
-        <div class="product-title"><h3 id="title-${product.id}">${product.name}</h3><p class="price">${money(product.price)}</p></div>
-        <p class="product-description">${product.description}</p>
-        <ul class="highlights" aria-label="Características">${product.highlights.map(value => `<li>${value}</li>`).join("")}</ul>
-        <button class="detail-button" data-action="details" data-id="${product.id}" type="button" aria-label="Ficha técnica de ${product.name}"><span>Ver ficha técnica</span></button>
+        <div class="product-title"><h3 id="title-${product.id}">${escapeHtml(product.name)}</h3><p class="price-line">${product.offerPrice ? `<del class="old-price">${money(product.price)}</del>` : ""}<span class="price">${money(salePrice(product))}</span></p></div>
+        <p class="product-description">${escapeHtml(product.description)}</p>
+        ${product.highlights.length ? `<ul class="highlights" aria-label="Características">${product.highlights.map(value => `<li>${escapeHtml(value)}</li>`).join("")}</ul>` : ""}
+        <button class="detail-button" data-action="details" data-id="${product.id}" type="button" aria-label="Ficha técnica de ${escapeHtml(product.name)}"><span>Ver ficha técnica</span></button>
         <div class="product-actions">
           ${stepper(product, "draft", drafts[product.id])}
-          <button class="button button-dark" type="button" data-action="add" data-id="${product.id}" aria-label="Agregar ${product.name} al pedido"><span aria-hidden="true">+</span> Agregar al pedido</button>
+          <button class="button button-dark" type="button" data-action="add" data-id="${product.id}" aria-label="Agregar ${escapeHtml(product.name)} al pedido"><span aria-hidden="true">+</span> Agregar al pedido</button>
         </div>
       </div>
     </article>`).join("");
@@ -298,16 +141,16 @@ function editDraft(input) {
 function showDetails(product) {
   document.querySelector("#details-title").textContent = product.name;
   document.querySelector("#details-content").innerHTML = `
-    <div class="details-layout">
+    <div class="${product.flyer ? "details-layout" : ""}">
       <div>
-        <p>${product.description}</p>
-        <dl class="specs">${Object.entries(product.specs).map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join("")}</dl>
-        <a class="primary-source" href="${product.source}" rel="noopener noreferrer" target="_blank">Consultar la ficha oficial de KZ</a>
+        <p>${escapeHtml(product.description)}</p>
+        <dl class="specs">${Object.entries(product.specs).map(([name, value]) => `<div><dt>${escapeHtml(name)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>
+        ${product.source ? `<a class="primary-source" href="${escapeHtml(product.source)}" rel="noopener noreferrer" target="_blank">Consultar la ficha oficial de KZ</a>` : ""}
       </div>
-      <figure class="flyer">
-        <div class="${product.trimFlyer ? "flyer-crop" : ""}"><img src="${product.flyer}" alt="Flyer de AUDIO HUB para ${product.name}"></div>
+      ${product.flyer ? `<figure class="flyer">
+        <div class="${product.trimFlyer ? "flyer-crop" : ""}"><img src="${escapeHtml(product.flyer)}" alt="Flyer de AUDIO HUB para ${escapeHtml(product.name)}"></div>
         <figcaption>Flyer de AUDIO HUB</figcaption>
-      </figure>
+      </figure>` : ""}
     </div>`;
   detailsDialog.showModal();
 }
@@ -324,25 +167,23 @@ function renderComparison() {
   const featureNames = [...new Set(compared.flatMap(product => Object.keys(product.specs)))];
   const rows = [
     ["Tipo", (product) => product.type],
-    ["Precio", (product) => money(product.price)],
+    ["Precio actual", (product) => money(salePrice(product))],
     ...featureNames.map(feature => [feature, (product) => product.specs[feature] ?? "No aplica"]),
   ];
 
   document.querySelector("#compare-overview").hidden = !compared.some(product => product.id === "ae01");
   document.querySelector("#compare-content").innerHTML = `
     <table class="compare-table">
-      <thead><tr><th scope="col">Característica</th>${compared.map(product => `<th scope="col"><img src="${product.image}" alt="">${product.name}</th>`).join("")}</tr></thead>
-      <tbody>${rows.map(([name, getValue]) => `<tr><th scope="row">${name}</th>${compared.map(product => `<td>${getValue(product)}</td>`).join("")}</tr>`).join("")}</tbody>
+      <thead><tr><th scope="col">Característica</th>${compared.map(product => `<th scope="col">${product.image ? `<img src="${escapeHtml(mediaUrl(product.image))}" alt="">` : ""}${escapeHtml(product.name)}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(([name, getValue]) => `<tr><th scope="row">${escapeHtml(name)}</th>${compared.map(product => `<td>${escapeHtml(getValue(product))}</td>`).join("")}</tr>`).join("")}</tbody>
     </table>`;
 }
 
-for (const [index, field] of compareFields.entries()) {
-  field.innerHTML = products.map(product => `<option value="${product.id}">${product.name}</option>`).join("");
-  field.value = products[index].id;
-  field.addEventListener("change", renderComparison);
-}
-
 function showComparison() {
+  if (products.length < 2) {
+    announce("Necesitas dos productos para comparar.");
+    return;
+  }
   renderComparison();
   compareDialog.showModal();
 }
@@ -351,7 +192,7 @@ function getOrderLines() {
   return products.filter(product => order[product.id]).map(product => ({
     product,
     quantity: order[product.id],
-    subtotal: product.price * order[product.id],
+    subtotal: salePrice(product) * order[product.id],
   }));
 }
 
@@ -362,7 +203,7 @@ function getOrderTotal(lines) {
 function getOrderSummary(lines) {
   return [
     "AUDIO HUB · Resumen del pedido",
-    ...lines.map(({product, quantity, subtotal}) => `${quantity} × ${product.name} a ${money(product.price)} = ${money(subtotal)}`),
+    ...lines.map(({product, quantity, subtotal}) => `${quantity} × ${product.name} a ${money(salePrice(product))} = ${money(subtotal)}`),
     `Total de productos: ${money(getOrderTotal(lines))}`,
   ].join("\n");
 }
@@ -385,9 +226,9 @@ function renderOrder() {
   orderCount.textContent = priceFormat.format(lines.reduce((total, {quantity}) => total + quantity, 0));
   orderItems.innerHTML = lines.map(({product, quantity, subtotal}) => `
     <li class="order-item">
-      <img src="${product.image}" alt="" width="62" height="62">
-      <div><h3>${product.name}</h3><p>${money(product.price)} por unidad</p>${stepper(product, "order", quantity)}</div>
-      <div><strong class="line-total">${money(subtotal)}</strong><button type="button" class="remove" data-action="remove" data-id="${product.id}" aria-label="Quitar ${product.name} del pedido">Quitar</button></div>
+      ${product.image ? `<img src="${escapeHtml(mediaUrl(product.image))}" alt="" width="62" height="62">` : "<span></span>"}
+      <div><h3>${escapeHtml(product.name)}</h3><p>${money(salePrice(product))} por unidad</p>${stepper(product, "order", quantity)}</div>
+      <div><strong class="line-total">${money(subtotal)}</strong><button type="button" class="remove" data-action="remove" data-id="${product.id}" aria-label="Quitar ${escapeHtml(product.name)} del pedido">Quitar</button></div>
     </li>`).join("");
   orderEmpty.hidden = lines.length > 0;
   orderFooter.hidden = lines.length === 0;
@@ -515,6 +356,24 @@ document.querySelector("#copy-order").addEventListener("click", async () => {
   }
 });
 
-loadOrder();
-renderProducts();
-renderOrder();
+try {
+  const response = await fetch(catalogOrigin + "/api/catalog", { cache: "no-store" });
+  if (!response.ok) throw new Error("No se pudo cargar el catálogo");
+  ({ products } = await response.json());
+  const priceSum = products.reduce((sum, product) => sum + product.price, 0);
+  quantityLimit = Math.min(999_999_999_999, Math.floor(Number.MAX_SAFE_INTEGER / Math.max(priceSum, 1)));
+  for (const product of products) {
+    byId[product.id] = product;
+    drafts[product.id] = 1;
+  }
+  for (const [index, field] of compareFields.entries()) {
+    field.innerHTML = products.map(product => `<option value="${product.id}">${escapeHtml(product.name)}</option>`).join("");
+    if (products[index]) field.value = products[index].id;
+    field.addEventListener("change", renderComparison);
+  }
+  loadOrder();
+  renderProducts();
+  renderOrder();
+} catch {
+  productCount.textContent = "El catálogo no está disponible ahora. Recarga la página para volver a intentarlo.";
+}
