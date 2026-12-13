@@ -1,4 +1,5 @@
-const whatsappNumber = "";
+const instagramChat = "https://ig.me/m/audiohub0";
+const instagramProfile = "https://www.instagram.com/audiohub0/";
 
 let products = [];
 let quantityLimit = 1;
@@ -26,8 +27,8 @@ const orderItems = document.querySelector("#order-items");
 const orderFooter = document.querySelector("#order-footer");
 const orderEmpty = document.querySelector("#order-empty");
 const orderTotal = document.querySelector("#order-total");
-const checkoutLink = document.querySelector("#checkout-link");
-const checkoutNote = document.querySelector("#checkout-note");
+const checkoutButton = document.querySelector("#checkout-button");
+const instagramContinue = document.querySelector("#instagram-continue");
 const orderCount = document.querySelector(".order-count");
 const copyFeedback = document.querySelector("#copy-feedback");
 const copyFallback = document.querySelector("#order-copy-fallback");
@@ -238,16 +239,17 @@ function getOrderSummary(lines) {
   ].join("\n");
 }
 
-function getWhatsAppUrl(lines) {
-  if (!whatsappNumber || !lines.length) return null;
-
-  const message = [
+function getInstagramOrderMessage(lines) {
+  return [
     "Hola, AUDIO HUB. Quiero confirmar este pedido:",
     getOrderSummary(lines),
     "¿Me indican cómo coordinar el pago?",
   ].join("\n\n");
+}
 
-  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+function instagramDestination() {
+  const usesMobileApp = navigator.userAgentData?.mobile ?? /Android|iPad|iPhone|iPod/.test(navigator.userAgent);
+  return usesMobileApp ? instagramChat : instagramProfile;
 }
 
 function renderOrder() {
@@ -263,17 +265,8 @@ function renderOrder() {
   orderEmpty.hidden = lines.length > 0;
   orderFooter.hidden = lines.length === 0;
   orderTotal.textContent = money(getOrderTotal(lines));
-  const checkoutUrl = getWhatsAppUrl(lines);
-  if (checkoutUrl) {
-    checkoutLink.href = checkoutUrl;
-    checkoutLink.removeAttribute("aria-disabled");
-  } else {
-    checkoutLink.removeAttribute("href");
-    checkoutLink.setAttribute("aria-disabled", "true");
-  }
-  checkoutNote.textContent = whatsappNumber
-    ? "Se abrirá WhatsApp con el pedido listo para que lo revises y lo envíes."
-    : "WhatsApp de pedidos pendiente de configurar.";
+  checkoutButton.disabled = lines.length === 0;
+  instagramContinue.hidden = true;
   copyFeedback.textContent = "";
   copyFallback.hidden = true;
   copyFallback.value = "";
@@ -370,19 +363,34 @@ for (const dialog of [detailsDialog, compareDialog, orderDialog]) {
   });
 }
 
-document.querySelector("#copy-order").addEventListener("click", async () => {
-  const text = getOrderSummary(getOrderLines());
+async function copyInstagramOrder() {
+  const lines = getOrderLines();
+  if (!lines.length) return false;
 
+  const message = getInstagramOrderMessage(lines);
   try {
-    await navigator.clipboard.writeText(text);
+    await navigator.clipboard.writeText(message);
     copyFallback.hidden = true;
-    copyFeedback.textContent = "Resumen copiado.";
+    copyFeedback.textContent = "Mensaje copiado. Pégalo en el chat de @audiohub0.";
+    return true;
   } catch {
-    copyFallback.value = text;
+    copyFallback.value = message;
     copyFallback.hidden = false;
     copyFallback.focus();
     copyFallback.select();
-    copyFeedback.textContent = "Puedes copiar el texto seleccionado.";
+    copyFeedback.textContent = "Copia el mensaje seleccionado y pégalo en Instagram.";
+    return false;
+  }
+}
+
+document.querySelector("#copy-order").addEventListener("click", copyInstagramOrder);
+checkoutButton.addEventListener("click", async () => {
+  const destination = instagramDestination();
+  if (await copyInstagramOrder()) {
+    window.location.assign(destination);
+  } else {
+    instagramContinue.href = destination;
+    instagramContinue.hidden = false;
   }
 });
 

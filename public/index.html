@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Catálogo AUDIO HUB. Explora monitores intraaurales y adaptadores KZ, compara sus especificaciones y prepara tu pedido para WhatsApp.">
+  <meta name="description" content="Catálogo AUDIO HUB. Explora monitores intraaurales y adaptadores KZ, compara sus especificaciones y prepara tu pedido para Instagram.">
   <meta name="theme-color" content="#ffffff">
   <title>AUDIO HUB | Catálogo</title>
   <link rel="icon" href="img/audio-hub.webp" type="image/webp">
@@ -111,11 +111,12 @@
     </div>
     <div id="order-footer" class="order-footer" hidden>
       <div class="total-row"><span>Total de productos</span><strong id="order-total" aria-live="polite">RD$0</strong></div>
-      <a class="button button-dark" id="checkout-link" target="_blank" rel="noopener noreferrer" aria-disabled="true">Ir a pagar</a>
-      <p id="checkout-note" class="order-note"></p>
-      <button type="button" class="button button-outline" id="copy-order">Copiar resumen</button>
-      <textarea id="order-copy-fallback" class="copy-fallback" aria-label="Texto del resumen" readonly hidden></textarea>
+      <button type="button" class="button button-dark" id="checkout-button" disabled>Copiar pedido y abrir Instagram</button>
+      <p class="order-note">Pega el pedido en el chat de @audiohub0. Si se abre el perfil, elige Mensaje.</p>
+      <button type="button" class="button button-outline" id="copy-order">Solo copiar el mensaje</button>
+      <textarea id="order-copy-fallback" class="copy-fallback" aria-label="Mensaje del pedido" readonly hidden></textarea>
       <p id="copy-feedback" role="status" class="copy-feedback"></p>
+      <a class="button button-outline" id="instagram-continue" href="https://www.instagram.com/audiohub0/" rel="noopener noreferrer" target="_blank" hidden>Abrir Instagram</a>
 
     </div>
   </dialog>
